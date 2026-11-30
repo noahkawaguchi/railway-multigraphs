@@ -370,16 +370,16 @@ TEST(CostDSP, ToyDataRealMultigraphCity) {
   const Route dist_dsp_south_air{real_multigraph_city
                                    ->distance_dsp({.start = south, .dest = airport})};
   EXPECT_TRUE(south.contains(dist_dsp_south_air.front())); // Starting Stop is arbitrary
-  EXPECT_EQ(dist_dsp_south_air[1], u1);
-  EXPECT_EQ(dist_dsp_south_air[2], m4);
+  EXPECT_EQ(dist_dsp_south_air.at(1), u1);
+  EXPECT_EQ(dist_dsp_south_air.at(2), m4);
   EXPECT_DOUBLE_EQ(dist_dsp_south_air.back()->path_distance, 6.6);
   EXPECT_DOUBLE_EQ(dist_dsp_south_air.back()->get_path_cost(), 5.22);
 
   // Find the cheapest path from South Station to Airport Station
   const Route cost_dsp_south_air{real_multigraph_city->cost_dsp({.start = south, .dest = airport})};
   EXPECT_TRUE(south.contains(cost_dsp_south_air.front())); // Starting Stop is arbitrary
-  EXPECT_EQ(cost_dsp_south_air[1], m3);
-  EXPECT_EQ(cost_dsp_south_air[2], m4);
+  EXPECT_EQ(cost_dsp_south_air.at(1), m3);
+  EXPECT_EQ(cost_dsp_south_air.at(2), m4);
   EXPECT_DOUBLE_EQ(cost_dsp_south_air.back()->path_distance, 7.9);
   EXPECT_DOUBLE_EQ(cost_dsp_south_air.back()->get_path_cost(), 3.48);
 
@@ -388,9 +388,9 @@ TEST(CostDSP, ToyDataRealMultigraphCity) {
                                         ->distance_dsp({.start = residential_west, .dest = north})};
   // Starting Stop is arbitrary
   EXPECT_TRUE(residential_west.contains(dist_dsp_res_west_north.front()));
-  EXPECT_EQ(dist_dsp_res_west_north[1], s2);
-  EXPECT_EQ(dist_dsp_res_west_north[2], s3);
-  EXPECT_EQ(dist_dsp_res_west_north[3], u1);
+  EXPECT_EQ(dist_dsp_res_west_north.at(1), s2);
+  EXPECT_EQ(dist_dsp_res_west_north.at(2), s3);
+  EXPECT_EQ(dist_dsp_res_west_north.at(3), u1);
   EXPECT_DOUBLE_EQ(dist_dsp_res_west_north.back()->path_distance, 13.4);
   EXPECT_DOUBLE_EQ(dist_dsp_res_west_north.back()->get_path_cost(), 8.03);
 
@@ -399,10 +399,10 @@ TEST(CostDSP, ToyDataRealMultigraphCity) {
                                         ->cost_dsp({.start = residential_west, .dest = north})};
   // Starting Stop is arbitrary
   EXPECT_TRUE(residential_west.contains(cost_dsp_res_west_north.front()));
-  EXPECT_EQ(cost_dsp_res_west_north[1], l2);
-  EXPECT_EQ(cost_dsp_res_west_north[2], l3);
-  EXPECT_EQ(cost_dsp_res_west_north[3], l4);
-  EXPECT_EQ(cost_dsp_res_west_north[4], u1);
+  EXPECT_EQ(cost_dsp_res_west_north.at(1), l2);
+  EXPECT_EQ(cost_dsp_res_west_north.at(2), l3);
+  EXPECT_EQ(cost_dsp_res_west_north.at(3), l4);
+  EXPECT_EQ(cost_dsp_res_west_north.at(4), u1);
   EXPECT_DOUBLE_EQ(cost_dsp_res_west_north.back()->path_distance, 14.4);
   EXPECT_DOUBLE_EQ(cost_dsp_res_west_north.back()->get_path_cost(), 6.66);
 }
