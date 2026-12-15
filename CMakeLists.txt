@@ -36,10 +36,10 @@ target_link_libraries(railway-multigraphs PRIVATE railway_multigraphs_lib)
 # Build tests
 find_package(GTest REQUIRED)
 add_executable(railway-multigraphs-tests
-    tests/test_network.cpp
-    tests/test_stop.cpp
-    tests/test_track.cpp
-    tests/test_unvisited_queue.cpp
+    tests/network_test.cpp
+    tests/stop_test.cpp
+    tests/track_test.cpp
+    tests/unvisited_queue_test.cpp
 )
 target_link_libraries(railway-multigraphs-tests PRIVATE railway_multigraphs_lib GTest::gtest_main)
 
