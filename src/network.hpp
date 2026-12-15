@@ -41,6 +41,6 @@ public:
   [[nodiscard]] auto cost_dsp(const StationPair &station_pair) -> Route;
 
 private:
-  std::vector<std::shared_ptr<Stop>>                                                    stops;
-  std::unordered_map<std::shared_ptr<Stop>, std::unordered_set<std::shared_ptr<Track>>> tracks;
+  std::vector<std::shared_ptr<Stop>>                                                    stops_;
+  std::unordered_map<std::shared_ptr<Stop>, std::unordered_set<std::shared_ptr<Track>>> tracks_;
 };

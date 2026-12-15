@@ -13,7 +13,7 @@
 auto Network::new_stop(const std::string &name, const std::shared_ptr<const Line> &line)
   -> std::shared_ptr<Stop> {
   const auto stop = std::make_shared<Stop>(name, line);
-  this->stops.push_back(stop);
+  this->stops_.push_back(stop);
   return stop;
 }
 
@@ -25,8 +25,8 @@ void Network::new_track(
   const auto track_from_1 = std::make_shared<Track>(stop2, distance);
   const auto track_from_2 = std::make_shared<Track>(stop1, distance);
   // Add track to the adjacency list for both stops
-  this->tracks[stop1].insert(track_from_1);
-  this->tracks[stop2].insert(track_from_2);
+  this->tracks_[stop1].insert(track_from_1);
+  this->tracks_[stop2].insert(track_from_2);
 }
 
 auto Network::new_station(
@@ -50,12 +50,12 @@ auto Network::new_station(
 auto Network::get_adjacent_tracks(const std::shared_ptr<Stop> &stop)
   -> std::unordered_set<std::shared_ptr<Track>> {
   // Get the stop's adjacent tracks
-  auto ret = this->tracks[stop];
+  auto ret = this->tracks_[stop];
   // Get the adjacent tracks from any transfers
   if (!stop->transfers.empty()) {
     for (const auto &transfer : stop->transfers) {
       // Make a copy so merge() doesn't clear the contents of transfer's tracks
-      auto transfer_tracks = this->tracks[transfer];
+      auto transfer_tracks = this->tracks_[transfer];
       ret.merge(transfer_tracks);
     }
   }
@@ -74,7 +74,7 @@ void Network::print_route(const Route &route) {
     if (stop == route.front()) {
       std::println("  Start: {}", stop->station_name);
     } else {
-      std::println("  -> Go to {} via the {}", stop->station_name, stop->line->name);
+      std::println("  -> Go to {} via the {}", stop->station_name, stop->get_line()->name);
     }
   }
 
@@ -89,7 +89,7 @@ void Network::print_route(const Route &route) {
 
 auto Network::distance_dsp(const StationPair &station_pair) -> Route {
   // Set all stops' distance and cost to "infinity" and predecessor to dummy predecessor
-  for (const auto &stop : this->stops) { stop->path_reset(); }
+  for (const auto &stop : this->stops_) { stop->path_reset(); }
 
   // The algorithm works the same starting from any of the stops at the starting station
   const auto            starting_stop = *station_pair.start.begin();
@@ -101,7 +101,7 @@ auto Network::distance_dsp(const StationPair &station_pair) -> Route {
 
   // Enqueue all stops in unvisited queue
   UnvisitedQueue uq{};
-  for (const auto &stop : this->stops) { uq.push(stop, stop->path_distance); }
+  for (const auto &stop : this->stops_) { uq.push(stop, stop->path_distance); }
 
   // Visit each of the unvisited stops
   while (!uq.empty()) {
@@ -124,14 +124,14 @@ auto Network::distance_dsp(const StationPair &station_pair) -> Route {
       // If a shorter path from the starting stop to the adjacent stop is found,
       // or if the path is the same length but cheaper, update the adjacent stop's
       // distance, cost, and predecessor.
-      if (alt_path_distance < adj_track->other_stop->path_distance
-          || (alt_path_distance == adj_track->other_stop->path_distance
-              && alt_path_cost < adj_track->other_stop->get_path_cost())) {
-        adj_track->other_stop->path_distance = alt_path_distance;
-        adj_track->other_stop->set_path_cost(alt_path_cost);
-        adj_track->other_stop->path_predecessor = current_stop;
+      if (alt_path_distance < adj_track->get_other_stop()->path_distance
+          || (alt_path_distance == adj_track->get_other_stop()->path_distance
+              && alt_path_cost < adj_track->get_other_stop()->get_path_cost())) {
+        adj_track->get_other_stop()->path_distance = alt_path_distance;
+        adj_track->get_other_stop()->set_path_cost(alt_path_cost);
+        adj_track->get_other_stop()->path_predecessor = current_stop;
         // The stop with modified data must be reinserted to maintain sorting
-        uq.push(adj_track->other_stop, adj_track->other_stop->path_distance);
+        uq.push(adj_track->get_other_stop(), adj_track->get_other_stop()->path_distance);
       }
     }
   }
@@ -150,7 +150,7 @@ auto Network::distance_dsp(const StationPair &station_pair) -> Route {
 
 auto Network::cost_dsp(const StationPair &station_pair) -> Route {
   // Set all stops' distance and cost to "infinity" and predecessor to dummy predecessor
-  for (const auto &stop : this->stops) { stop->path_reset(); }
+  for (const auto &stop : this->stops_) { stop->path_reset(); }
 
   // The algorithm works the same starting from any of the stops at the starting station
   const auto            starting_stop = *station_pair.start.begin();
@@ -162,7 +162,7 @@ auto Network::cost_dsp(const StationPair &station_pair) -> Route {
 
   // Enqueue all stops in unvisited queue
   UnvisitedQueue uq{};
-  for (const auto &stop : this->stops) { uq.push(stop, stop->get_path_cost()); }
+  for (const auto &stop : this->stops_) { uq.push(stop, stop->get_path_cost()); }
 
   // Visit each of the unvisited stops
   while (!uq.empty()) {
@@ -185,15 +185,15 @@ auto Network::cost_dsp(const StationPair &station_pair) -> Route {
       // If a cheaper path from the starting stop to the adjacent stop is found,
       // or if the path is the same price but shorter, update the adjacent stop's
       // distance, cost, and predecessor.
-      if (alt_path_cost < adj_track->other_stop->get_path_cost()
-          || (alt_path_cost == adj_track->other_stop->get_path_cost()
-              && alt_path_distance < adj_track->other_stop->path_distance)) {
-        adj_track->other_stop
+      if (alt_path_cost < adj_track->get_other_stop()->get_path_cost()
+          || (alt_path_cost == adj_track->get_other_stop()->get_path_cost()
+              && alt_path_distance < adj_track->get_other_stop()->path_distance)) {
+        adj_track->get_other_stop()
           ->path_distance = current_stop->path_distance + adj_track->get_distance();
-        adj_track->other_stop->set_path_cost(alt_path_cost);
-        adj_track->other_stop->path_predecessor = current_stop;
+        adj_track->get_other_stop()->set_path_cost(alt_path_cost);
+        adj_track->get_other_stop()->path_predecessor = current_stop;
         // The stop with modified data must be reinserted to maintain sorting
-        uq.push(adj_track->other_stop, adj_track->other_stop->get_path_cost());
+        uq.push(adj_track->get_other_stop(), adj_track->get_other_stop()->get_path_cost());
       }
     }
   }

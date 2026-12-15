@@ -1,4 +1,8 @@
+#include <cstdio>
+#include <cstdlib>
+#include <exception>
 #include <memory>
+#include <tuple>
 
 #include "network.hpp"
 #include "stop.hpp"
@@ -13,10 +17,20 @@ void toy_data_real_multigraph_city();
 } // namespace
 
 auto main() -> int {
-  toy_data_abcd();
-  toy_data_tiny_city();
-  toy_data_long_cheap_way();
-  toy_data_real_multigraph_city();
+  try {
+    toy_data_abcd();
+    toy_data_tiny_city();
+    toy_data_long_cheap_way();
+    toy_data_real_multigraph_city();
+  } catch (const std::exception &e) {
+    std::ignore = std::fputs("Fatal: ", stderr);
+    std::ignore = std::fputs(e.what(), stderr);
+    std::ignore = std::fputs("\n", stderr);
+    return EXIT_FAILURE;
+  } catch (...) {
+    std::ignore = std::fputs("Fatal: unknown exception\n", stderr);
+    return EXIT_FAILURE;
+  }
 }
 
 namespace {
