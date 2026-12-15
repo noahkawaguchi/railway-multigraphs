@@ -16,6 +16,7 @@
             # Make the tools use libc++ headers on all platforms to match the compiler
             (llvm.clang-tools.override { enableLibcxx = true; })
 
+            ast-grep
             cmake
             codebook
             conan
