@@ -3,7 +3,6 @@
 #include <memory>
 #include <queue>
 #include <unordered_set>
-#include <utility>
 
 #include "stop.hpp"
 
@@ -31,13 +30,10 @@ private:
     // NOLINTEND(misc-non-private-member-variables-in-classes,
     // cppcoreguidelines-non-private-member-variables-in-classes)
 
-    QueueStop(std::shared_ptr<Stop> stop, double priority)
-      : stop(std::move(stop)), priority(priority) {}
-
     /// Overload the < operator for priority queue comparisons.
     auto operator<(const QueueStop &other) const -> bool { return this->priority > other.priority; }
   };
 
-  std::priority_queue<QueueStop>            pq;
-  std::unordered_set<std::shared_ptr<Stop>> processed;
+  std::priority_queue<QueueStop>            pq_;
+  std::unordered_set<std::shared_ptr<Stop>> processed_;
 };

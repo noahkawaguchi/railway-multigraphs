@@ -52,7 +52,7 @@ TEST(TestNetwork, GetAdjacentTracks) {
   */
   const auto r2_adj_tracks = transfer_network->get_adjacent_tracks(r2);
   std::unordered_set<std::shared_ptr<Stop>> r2_adj_stops{};
-  for (const auto &track : r2_adj_tracks) { r2_adj_stops.insert(track->other_stop); }
+  for (const auto &track : r2_adj_tracks) { r2_adj_stops.insert(track->get_other_stop()); }
   EXPECT_TRUE(r2_adj_stops.contains(r1));
   EXPECT_TRUE(r2_adj_stops.contains(r3));
   EXPECT_FALSE(r2_adj_stops.contains(b2));
@@ -62,7 +62,7 @@ TEST(TestNetwork, GetAdjacentTracks) {
 
   const auto b2_adj_tracks = transfer_network->get_adjacent_tracks(b2);
   std::unordered_set<std::shared_ptr<Stop>> b2_adj_stops{};
-  for (const auto &track : b2_adj_tracks) { b2_adj_stops.insert(track->other_stop); }
+  for (const auto &track : b2_adj_tracks) { b2_adj_stops.insert(track->get_other_stop()); }
   EXPECT_TRUE(b2_adj_stops.contains(b1));
   EXPECT_TRUE(b2_adj_stops.contains(b3));
   EXPECT_FALSE(b2_adj_stops.contains(r2));
@@ -91,7 +91,7 @@ TEST(TestNetwork, GetAdjacentTracks) {
   // Getting adjacent tracks for the transfer stops should now return tracks from both lines
   const auto r2_adj_tracks_tf = transfer_network->get_adjacent_tracks(r2);
   std::unordered_set<std::shared_ptr<Stop>> r2_adj_stops_tf{};
-  for (const auto &track : r2_adj_tracks_tf) { r2_adj_stops_tf.insert(track->other_stop); }
+  for (const auto &track : r2_adj_tracks_tf) { r2_adj_stops_tf.insert(track->get_other_stop()); }
   EXPECT_TRUE(r2_adj_stops_tf.contains(r1));
   EXPECT_TRUE(r2_adj_stops_tf.contains(r3));
   EXPECT_TRUE(r2_adj_stops_tf.contains(b2));
@@ -101,7 +101,7 @@ TEST(TestNetwork, GetAdjacentTracks) {
 
   const auto b2_adj_tracks_tf = transfer_network->get_adjacent_tracks(b2);
   std::unordered_set<std::shared_ptr<Stop>> b2_adj_stops_tf{};
-  for (const auto &track : b2_adj_tracks_tf) { b2_adj_stops_tf.insert(track->other_stop); }
+  for (const auto &track : b2_adj_tracks_tf) { b2_adj_stops_tf.insert(track->get_other_stop()); }
   EXPECT_TRUE(b2_adj_stops_tf.contains(b1));
   EXPECT_TRUE(b2_adj_stops_tf.contains(b3));
   EXPECT_TRUE(b2_adj_stops_tf.contains(r2));

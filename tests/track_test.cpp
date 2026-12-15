@@ -13,9 +13,9 @@ TEST(TestTrack, InitTrack) {
   // Create track
   const auto test_track = std::make_shared<const Track>(test_stop, 5.4);
   // Make sure data members were set correctly
-  EXPECT_EQ(test_track->other_stop, test_stop);
+  EXPECT_EQ(test_track->get_other_stop(), test_stop);
   EXPECT_DOUBLE_EQ(test_track->get_distance(), 5.4);
-  EXPECT_EQ(test_track->other_stop->line->name, "Test Line");
+  EXPECT_EQ(test_track->get_other_stop()->get_line()->name, "Test Line");
 }
 
 TEST(TestTrack, GetCost) {
@@ -42,7 +42,7 @@ TEST(TestTrack, GetCost) {
   const auto blue_line = std::make_shared<const Line>(
     Line{.name = "Blue Line", .base_cost = 1.40, .cost_per_mile = 0.38}
   );
-  c->line = blue_line;
+  c->line_ = blue_line;
 
   a->set_path_cost(0.0);
   b->set_path_cost(a_b->get_cost_from(a));

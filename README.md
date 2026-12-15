@@ -28,12 +28,12 @@ Dijkstra's shortest path finds the shortest path from a starting node to all oth
   - CMake 3.25+
   - Conan 2.x
   - The command runner [Just](https://github.com/casey/just)
-  - `clang-tidy`, `run-clang-tidy`, and `clang-format` (only if linting/formatting)
+  - _Only if linting/formatting_: `clang-tidy`, `run-clang-tidy`, `clang-format`, and [ast-grep](https://github.com/ast-grep/ast-grep)
 
 ```bash
 just test       # Build and run tests with GoogleTest
 just run        # Build and run the main executable
-just lint       # Lint with Clang-Tidy
+just lint       # Lint with Clang-Tidy and ast-grep
 just fmt-check  # Check formatting with Clang-Format
 ```
 

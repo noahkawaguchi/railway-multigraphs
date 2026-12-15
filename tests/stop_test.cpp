@@ -10,7 +10,7 @@ TEST(TestStop, InitStop) {
   const auto test_stop = std::make_shared<const Stop>("Test Stop", test_line);
   // Make sure names are set correctly
   EXPECT_EQ(test_stop->get_id(), "Test Stop");
-  EXPECT_EQ(test_stop->line->name, "Test Line");
+  EXPECT_EQ(test_stop->get_line()->name, "Test Line");
   // Make sure default path values are set correctly
   EXPECT_EQ(test_stop->path_distance, 8.988465674311579e+307);
   EXPECT_EQ(test_stop->path_predecessor, nullptr);
